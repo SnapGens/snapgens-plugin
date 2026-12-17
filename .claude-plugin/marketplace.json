@@ -1,0 +1,16 @@
+{
+  "name": "snapgens",
+  "description": "SnapGens plugins for Claude",
+  "owner": {
+    "name": "SnapGens",
+    "url": "https://www.snapgens.com"
+  },
+  "plugins": [
+    {
+      "name": "snapgens",
+      "source": "./plugins/snapgens",
+      "description": "Create images, videos and speech in Claude with SnapGens. Generate and edit images, upscale them, remove backgrounds, turn text into short videos and text into speech with built-in voices. Runs on prepaid SnapGens credits. After adding, sign in to SnapGens from the plugin's connector.",
+      "version": "0.2.0"
+    }
+  ]
+}

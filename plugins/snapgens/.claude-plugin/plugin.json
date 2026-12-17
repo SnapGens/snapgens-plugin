@@ -1,0 +1,17 @@
+{
+  "name": "snapgens",
+  "version": "0.2.0",
+  "description": "Create images, videos and speech in Claude with SnapGens. Generate and edit images, upscale them, remove backgrounds, turn text into short videos and text into speech with built-in voices. Runs on prepaid SnapGens credits. After adding, sign in to SnapGens from the plugin's connector.",
+  "author": {
+    "name": "SnapGens",
+    "url": "https://www.snapgens.com"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://www.snapgens.com",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://www.snapgens.com/how-to-connect",
+  "supportUrl": "https://www.snapgens.com/contact",
+  "privacyPolicyUrl": "https://www.snapgens.com/privacy-policy",
+  "termsOfServiceUrl": "https://www.snapgens.com/terms",
+  "keywords": ["image-generation", "image-editing", "text-to-video", "text-to-speech", "background-removal", "upscale", "media", "mcp"]
+}

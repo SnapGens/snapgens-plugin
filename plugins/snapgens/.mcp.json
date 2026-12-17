@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "snapgens": {
+      "type": "http",
+      "url": "https://api.snapgens.com/mcp"
+    }
+  }
+}

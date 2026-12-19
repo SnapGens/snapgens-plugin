@@ -32,6 +32,7 @@ Use this skill for the shared rules and for routing. For the brief itself, load 
 | To know how to start or what SnapGens can do (or they are new) | `get-started` |
 | A new image, an edit of an existing image, upscaling, background removal | `create-image` |
 | A set of product photos that keep the same product (several angles, packshot plus lifestyle) | `product-photoshoot` |
+| A business edit of a real photo: virtual staging, a food photo for a menu, text in an image translated, a screenshot in a device mockup | `industry-edits` |
 | A video from text, or an image animated into a video | `create-video` |
 | Spoken audio from text | `create-speech` |
 | To set up or change a brand kit (logo, colors, fonts, style) | `brand-assets` |

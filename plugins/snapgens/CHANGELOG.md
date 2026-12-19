@@ -2,6 +2,13 @@
 
 The SnapGens plugin follows semantic versioning.
 
+## 0.4.0 (December 19, 2026)
+
+- New `industry-edits` skill for edits of a real photo where some things must stay exactly as they are: virtual
+  staging of an empty room, a food photo retouched for a menu without changing the dish, the text in a menu, sign or
+  cover translated, and a screenshot placed on a device. Claude says what must not change, compares the edit with
+  your original, and reminds you to label staged photos and keep the original.
+
 ## 0.3.0 (December 19, 2026)
 
 - New `product-photoshoot` skill: turn one product photo into a set of shots that keep the same product, such as front,

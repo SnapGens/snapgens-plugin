@@ -17,6 +17,7 @@ speech from text with built-in voices. Every result is saved to your SnapGens li
 | `get-started` | First run: a short welcome and three first projects with typical prices from the server |
 | `create-image` | New images, edits of an existing image, upscaling, background removal |
 | `product-photoshoot` | A set of product photos that keep the same product: several angles, a packshot and lifestyle shots |
+| `industry-edits` | Edits of a real photo where things must stay the same: virtual staging, food photos for a menu, translated text in an image, device mockups |
 | `create-video` | Short videos from text |
 | `create-speech` | Spoken audio from text with built-in voices |
 | `brand-assets` | How Claude reads and updates a brand kit (logo, colors, fonts, style) |

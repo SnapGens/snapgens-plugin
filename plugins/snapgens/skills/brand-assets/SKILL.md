@@ -1,6 +1,6 @@
 ---
 name: brand-assets
-description: Use when the user wants to set up, review or change a SnapGens brand kit (name, logos, colors, fonts, style notes), or wants generated images and videos to follow their brand. Asks only for missing fields, saves a versioned brand kit, and explains what generation can and cannot guarantee.
+description: Use when the user wants to set up, review, change or delete a SnapGens brand kit (name, logos, colors, fonts, style notes), or wants generated images and videos to follow their brand. Opens the in-chat brand editor where it is available, otherwise asks only for missing fields; saves a versioned brand kit, and explains what generation can and cannot guarantee.
 ---
 
 # Brand kits
@@ -13,6 +13,17 @@ quote and web approval workflow in the `snapgens` skill.
 `name`, `logo_asset_ids` (assets in the library), `colors` (hex values such as `#1A2B3C`), `fonts` (names), and
 `style` (free text: tone, look, do and do not). All five fields are sent each time; empty lists and empty style are
 allowed.
+
+## The brand editor (chats that show SnapGens cards)
+
+Where `edit_brand` is listed, call it whenever the user wants to set up, see or change a brand kit, **first, before
+asking any question**: it shows the brand editor card in the chat, where the user picks a brand or starts a new one,
+sets name, colors, fonts, logos from their library and style notes, and presses Save. Do not run a questionnaire about
+colors, fonts or style in the chat; the user decides them in the card. Pass `brand_id` to open a specific
+brand. Nothing is saved until they press Save; the card then tells you the `brand_id` and version (read it with
+`get_brand` when you need the data). If their logo is not in the library yet, call `upload_media` first.
+
+Where `edit_brand` is not listed (Claude Code and other clients), use the steps below.
 
 ## Create
 
@@ -27,7 +38,12 @@ allowed.
 1. `get_brand` to read the current version.
 2. `update_brand` **replaces** all data with a new version. Merge the user's change into the current data, show the
    result, and save it. Earlier quotes keep the version they used.
-3. Deleting a brand is only possible in the SnapGens web app. There is no tool for it; tell the user where to do it.
+## Delete
+
+Call `delete_brand` only when the user explicitly asks to delete a brand: find its `brand_id` with `list_brands`, name
+the brand back to the user, then delete it. The brand can no longer be used and leaves the list; images, videos and
+quotes made earlier keep the version they used. It cannot be restored. The user can also delete a brand in the
+SnapGens web app.
 
 ## Using a brand in generation
 

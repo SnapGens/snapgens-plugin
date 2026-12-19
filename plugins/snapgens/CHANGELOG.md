@@ -2,6 +2,12 @@
 
 The SnapGens plugin follows semantic versioning.
 
+## 0.5.0 (December 19, 2026)
+
+- Brand kits in the chat: where SnapGens cards are shown, Claude opens a brand editor where you set the name, colors,
+  fonts, logos from your library and style notes, then press Save. You can also ask Claude to delete a brand kit;
+  results made earlier keep the version they used.
+
 ## 0.4.0 (December 19, 2026)
 
 - New `industry-edits` skill for edits of a real photo where some things must stay exactly as they are: virtual

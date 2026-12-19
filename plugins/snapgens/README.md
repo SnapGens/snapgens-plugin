@@ -20,7 +20,7 @@ speech from text with built-in voices. Every result is saved to your SnapGens li
 | `industry-edits` | Edits of a real photo where things must stay the same: virtual staging, food photos for a menu, translated text in an image, device mockups |
 | `create-video` | Short videos from text |
 | `create-speech` | Spoken audio from text with built-in voices |
-| `brand-assets` | How Claude reads and updates a brand kit (logo, colors, fonts, style) |
+| `brand-assets` | Set up, change or delete a brand kit (logo, colors, fonts, style), with the in-chat brand editor where it is available |
 
 ## Get started
 

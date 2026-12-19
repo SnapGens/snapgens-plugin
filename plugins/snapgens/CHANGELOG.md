@@ -2,6 +2,12 @@
 
 The SnapGens plugin follows semantic versioning.
 
+## 0.3.0 (December 19, 2026)
+
+- New `product-photoshoot` skill: turn one product photo into a set of shots that keep the same product, such as front,
+  three-quarter, top-down and lifestyle views. Claude proposes a short shot list, makes every shot from your photo and
+  checks each result against it.
+
 ## 0.2.0 (December 17, 2026)
 
 - Connects to the SnapGens production service at `https://api.snapgens.com/mcp`. Sign in to SnapGens from the

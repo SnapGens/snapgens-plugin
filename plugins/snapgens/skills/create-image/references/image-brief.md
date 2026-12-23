@@ -2,7 +2,7 @@
 
 ## Checklist (ask only what is missing and matters)
 
-- **Subject:** what is in the picture, and what must stay exact (a product label, a face, a logo).
+- **Subject:** what is in the picture, and what must stay exact (a product label, a logo, a character's look).
 - **Style:** photo, illustration, 3D, flat, a named look. A `style` reference image is often clearer than words.
 - **Composition:** framing, viewpoint, background, where empty space should be (for text added later).
 - **Format:** aspect ratio or size, chosen from the values the model's `parameter_schema` allows.
@@ -31,3 +31,5 @@
 - Exact logos, fonts and small text are not guaranteed by any model.
 - Likeness of real people: do not try to depict a real, identifiable private person from a description, and follow the
   model's and SnapGens' terms. If unsure, ask the user.
+- Images the user gives: pass them as references; SnapGens handles input checks and will tell you if anything else is
+  needed. For a consistent made-up character, create it from text first and reuse that image.

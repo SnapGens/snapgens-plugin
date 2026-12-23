@@ -20,5 +20,5 @@
 
 ## Limits to tell the user about
 
-- Exact text, logos and faces can drift during motion.
+- Exact text, logos and fine details can drift during motion.
 - You cannot review the clip yourself unless the host plays it to you. Ask the user to check it.

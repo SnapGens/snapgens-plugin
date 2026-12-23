@@ -2,6 +2,36 @@
 
 The SnapGens plugin follows semantic versioning.
 
+## 0.5.5 (December 23, 2026)
+
+- Images you give are simply passed to SnapGens: the skills only say how to call, and SnapGens tells Claude if anything
+  else is needed. Where SnapGens asks you something in its card, Claude points you to the card in one short sentence.
+
+## 0.5.4 (December 23, 2026)
+
+- An image you paste or attach in the chat: when Claude can run code with network access, it uploads that image to
+  your SnapGens library itself, so you do not drop it again. Otherwise Claude opens the upload card with one short
+  sentence: drag the image into the card.
+
+## 0.5.3 (December 23, 2026)
+
+- Claude no longer turns down a photo you give it on its own. SnapGens checks every input image itself: Claude makes
+  the request, and if SnapGens can't use the image it shows its card or offers what still works with SnapGens (confirm
+  that the image was made with AI, upscale it, remove its background, or create the person with AI from a text
+  prompt) instead of sending you to another service.
+
+## 0.5.2 (December 23, 2026)
+
+- Where SnapGens cards are shown, a refused AI-made image opens a card with the image, the question and Confirm /
+  Cancel; Confirm runs the same request again. Elsewhere Claude still asks you in the chat.
+
+## 0.5.1 (December 23, 2026)
+
+- Consistent people with AI characters: create the person from a text prompt first, then reuse that image as a
+  reference in new images and videos. Photos of real people's faces can't be used to make new images or videos (they
+  can still be upscaled or have their background removed); if an AI-made image is refused, Claude asks you to confirm
+  it before trying again.
+
 ## 0.5.0 (December 19, 2026)
 
 - Brand kits in the chat: where SnapGens cards are shown, Claude opens a brand editor where you set the name, colors,

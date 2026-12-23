@@ -83,7 +83,8 @@ Do not load the whole tool catalog into the conversation. Call a listing tool on
    asked for a model, a quality, a size or a length: the server then uses the default model at its default settings.
    Do not call `list_models`, `get_model_params` or `prepare_generation` first. Do not check the balance or refuse
    yourself when the credits may not be enough: call the generate tool anyway; the server runs nothing, charges nothing
-   and shows the user Not enough credits with a way to buy credits.
+   and shows the user Not enough credits with a way to buy credits. Pass the user's images as references; SnapGens
+   handles input checks and will tell you if anything else is needed.
 4. **Read the result.**
    - A job (`job_id`): the run started. Say the model, the credits used and the credits left in one short sentence.
      When your app shows the SnapGens result card, it follows the job and shows progress and the output: do not call
@@ -111,9 +112,11 @@ Do not load the whole tool catalog into the conversation. Call a listing tool on
    a pricier model or a higher resolution on your own. Say it in one line: the price from the quote, the model's
    name and "(the default)".
 3. **Check references.** Every reference must be an asset in the user's library (`search_assets`, `get_asset`). If
-   the user needs to add their own file (SnapGens cannot read chat attachments): in a chat that shows SnapGens cards
-   (Claude on the web and desktop), call `upload_media` — it shows an upload card in the chat where they drop or choose
-   their images, and it tells you each new `asset_id`. Where that tool is not listed (Claude Code, other clients), use
+   the user attached or pasted an image in the chat and you can run code with network access, upload it with
+   `get_upload_url` (PUT the file bytes to `put_url`, then `confirm_upload`). If you cannot, or the PUT fails (no
+   network), in a chat that shows SnapGens cards (Claude on the web and desktop) call `upload_media` and say one
+   sentence ("Drag the image into this card.") — it shows an upload card where they drop or choose their images, and
+   it tells you each new `asset_id`. Where that tool is not listed (Claude Code, other clients), use
    `get_upload_url` for an image file you can read yourself, otherwise `create_upload_link` and ask them to open the
    link and choose the file. When the user says the upload is done and you have no `asset_id`, find it with
    `search_assets` (newest, matching kind), confirm with the user that it is the right file, and check that
@@ -161,6 +164,6 @@ They still act on the user's workspace, so do them only when the user asked for 
 ## Signing in
 
 The host connects to SnapGens with the user's own sign-in. If a tool fails with `UNAUTHENTICATED`, or with
-`FORBIDDEN` or a missing-permission (`insufficient_scope`) refusal, ask the user to reconnect the SnapGens server in
+`FORBIDDEN` or a missing-permission (`insufficient_scope`) error, ask the user to reconnect the SnapGens server in
 their client (in Claude Code, `/mcp`) and grant the access it asks for. If it still fails, tell the user and do not
 look for another way. You never sign in for the user.

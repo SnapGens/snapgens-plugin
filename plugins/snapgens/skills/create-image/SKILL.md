@@ -26,7 +26,15 @@ output) and change something about it, use `image.edit` with that asset as `edit
 **Combine images.** To put things from several of the user's images into one new image (the bottle from one photo
 next to the glass from another), call `generate_image` without `edit_target` and pass each image as `subject`,
 `product`, `location`, `prop` or `style`; the server picks a model that takes them, and it runs like a single edit.
-`character` and `identity_source` are for a person's likeness and always wait for the user's approval.
+`character` and `identity_source` keep the same character's look across results and always wait for the user's
+approval.
+
+**Images the user gives.** Pass the user's images as references; SnapGens handles input checks and will tell you if
+anything else is needed. When a result names a next step, do just that step.
+
+**The same made-up character in several images.** When the user wants a consistent character and has no image of it
+yet, create it first with `generate_image` from a text prompt, then pass that result as a `subject` reference (or as
+`edit_target`) for the next images and for `generate_video`.
 
 ## 2. Write the brief
 
@@ -40,8 +48,12 @@ more; more outputs cost more. Do not add variations the user did not ask for.
   `location`, `prop`. The capability and the model decide which roles and how many are accepted; check
   `list_capabilities` and `get_model_params` limits.
 - Find assets with `search_assets`; confirm the right one with the user if more than one could match.
-- If the file is not in the library yet, call `upload_media` where it is listed (an upload card right in the chat; it
-  reports the new `asset_id`), otherwise `create_upload_link` and ask the user to open the link and choose the file.
+- If the user attached or pasted the image in the chat and you can run code with network access, upload it yourself:
+  `get_upload_url` (exact `size_bytes`), PUT the file bytes to `put_url` with its header, then `confirm_upload`.
+- Otherwise, or if that PUT fails (no network), call `upload_media` where it is listed (an upload card right in the chat;
+  it reports the new `asset_id`) and say only one sentence, such as "Drag the image into this card." — no longer
+  explanation. Where `upload_media` is not listed, use `create_upload_link` and ask the user to open the link and
+  choose the file.
   Without an `asset_id`: when the user says it is done, find it with `search_assets` (newest, kind
   image), confirm it with the user, and continue only when `get_asset` shows state `ready`. Never guess IDs.
 

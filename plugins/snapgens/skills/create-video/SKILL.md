@@ -17,6 +17,13 @@ Confirm with `list_capabilities`; B1 video capabilities are:
 | A clip from a description | `video.generate` | optional role-tagged images (`subject`, `character`, `product`, `style`, `location`, `prop`) |
 | Bring an existing image to life | `video.animate` | one `first_frame`; optional `last_frame` (the same asset may be both, for a loop) |
 
+**Images the user gives.** Pass the user's images as references; SnapGens handles input checks and will tell you if
+anything else is needed. When a result names a next step, do just that step.
+
+**The same made-up character across clips.** When the user wants a consistent character and has no image of it yet,
+create it first with `generate_image` from a text prompt, then use that image as `first_frame` or as a `subject`
+reference in each clip.
+
 If the user has a still they want to keep, prefer `video.animate` with it as `first_frame`. With a first frame, leave
 the aspect ratio out unless the user asks for another shape: the server matches the frame's shape (a portrait photo
 gives a portrait video), so you never need a second quote to fix the ratio.

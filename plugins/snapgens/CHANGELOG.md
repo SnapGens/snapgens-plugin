@@ -2,6 +2,11 @@
 
 The SnapGens plugin follows semantic versioning.
 
+## 0.5.6 (December 25, 2026)
+
+- Getting started now also shows examples across styles from the SnapGens prompt library (in a card with pictures
+  where the chat shows SnapGens cards), so a new user who is not sure what to make can pick a style or an example.
+
 ## 0.5.5 (December 23, 2026)
 
 - Images you give are simply passed to SnapGens: the skills only say how to call, and SnapGens tells Claude if anything
